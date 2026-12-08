@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#080d18">
+    <title>Echo-Grid | Acoustic Emergency Network</title>
+
+    <style>
+        :root {
+            --bg: #080d18;
+            --panel: #111d30;
+            --panel2: #0a1525;
+            --line: #29415f;
+            --text: #edf5ff;
+            --muted: #91a7c3;
+            --cyan: #42e5ff;
+            --green: #4de0a0;
+            --yellow: #ffd166;
+            --red: #ff647c;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            background: radial-gradient(ellipse at top, #172b49, var(--bg) 60%);
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            min-height: 100vh;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        button {
+            background: var(--cyan);
+            color: #06121d;
+            border: 0;
+            border-radius: 10px;
+            padding: 11px 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+        button:hover {
+            filter: brightness(1.12)
+        }
+
+        button:disabled {
+            opacity: .45;
+            cursor: not-allowed
+        }
+
+        button.secondary {
+            background: #263c58;
+            color: var(--text);
+            border: 1px solid var(--line)
+        }
+
+        button.success {
+            background: var(--green)
+        }
+
+        button.warning {
+            background: var(--yellow)
+        }
+
+        button.danger {
+            background: var(--red);
+            color: #210811
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            background: #081321;
+            color: var(--text);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 11px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--cyan)
+        }
+
+        input[type=checkbox],
+        input[type=range] {
+            width: auto
+        }
+
+        textarea {
+            min-height: 75px;
+            resize: vertical
+        }
+
+        label {
+            display: block;
+            font-size: .82rem;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        header {
+            max-width: 1200px;
+            margin: auto;
+            padding: 26px 20px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: #123c53;
+            border: 1px solid #28718c;
+            color: var(--cyan);
+            font-size: 27px;
+        }
+
+        h1 {
+            font-size: 1.45rem;
+            margin: 0;
+            letter-spacing: .05em
+        }
+
+        .subtitle {
+            font-size: .77rem;
+            color: var(--muted);
+            margin-top: 3px
+        }
+
+        .pill {
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            padding: 7px 11px;
+            font-size: .75rem;
+            color: var(--green);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 10px 20px 35px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px
+        }
+
+        .panel {
+            min-width: 0;
+            background: linear-gradient(145deg, #14233a, #0c1728);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 19px;
+            box-shadow: 0 12px 32px #0003;
+        }
+
+        .panel h2 {
+            font-size: 1.05rem;
+            margin: 0 0 5px
+        }
+
+        .desc {
+            color: var(--muted);
+            font-size: .82rem;
+            line-height: 1.5;
+            margin: 0 0 17px
+        }
+
+        .field {
+            margin-bottom: 13px
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: 12px
+        }
+
+        .full {
+            grid-column: 1/-1
+        }
+
+        .small {
+            font-size: .76rem;
+            color: var(--muted);
+            line-height: 1.5
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100px;
+            background: #06101c;
+            border: 1px solid #203954;
+            border-radius: 9px;
+            margin-top: 12px;
+        }
+
+        progress {
+            width: 100%;
+            height: 10px;
+            accent-color: var(--cyan)
+        }
+
+        .output,
+        .log {
+            background: #06111e;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 11px;
+            font-family: ui-monospace, monospace;
+            font-size: .77rem;
+            overflow-wrap: anywhere;
+        }
+
+        .output {
+            min-height: 40px;
+            color: var(--green)
+        }
+
+        .log {
+            height: 125px;
+            overflow: auto;
+            white-space: pre-wrap;
+            color: #a9c8e8;
+            margin-top: 10px
+        }
+
+        .voicebox {
+            background: #0a1626;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .voicebox h3 {
+            font-size: .92rem;
+            margin: 0 0 8px
+        }
+
+        .voicegrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .status {
+            font-size: .77rem;
+            color: var(--muted);
+            margin-top: 8px
+        }
+
+        .notice {
+            background: #182b40;
+            border: 1px solid #365675;
+            border-radius: 10px;
+            padding: 12px;
+            color: #c5ddf4;
+            font-size: .8rem;
+            line-height: 1.5;
+        }
+
+        .emergency-notice {
+            border-color: #8e394b;
+            background: #301824;
+            color: #ffd5dc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: .72rem;
+            font-weight: 800;
+        }
+
+        .low {
+            background: #174b37;
+            color: #a4ffd0
+        }
+
+        .medium {
+            background: #59451c;
+            color: #ffe29a
+        }
+
+        .high {
+            background: #602638;
+            color: #ffbdc8
+        }
+
+        dialog {
+            width: min(520px, calc(100% - 25px));
+            background: #101d30;
+            color: var(--text);
+            border: 1px solid #365675;
+            border-radius: 17px;
+            padding: 21px;
+            box-shadow: 0 20px 80px #000b;
+        }
+
+        dialog::backdrop {
+            background: #020610d9;
+            backdrop-filter: blur(5px)
+        }
+
+        .preview {
+            background: #071321;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .preview h3 {
+            margin: 9px 0
+        }
+
+        .preview p {
+            line-height: 1.55;
+            overflow-wrap: anywhere
+        }
+
+        meter {
+            width: 100%;
+            height: 14px
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: .73rem;
+            padding: 20px
+        }
+
+        @media(max-width:760px) {
+            header {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            main {
+                padding-left: 12px;
+                padding-right: 12px
+            }
+
+            .grid,
+            .voicegrid {
+                grid-template-columns: 1fr
+            }
+
+            .full {
+                grid-column: auto
+            }
+
+            .panel {
+                padding: 15px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="brand">
+            <div class="logo">⌁</div>
+            <div>
+                <h1>ECHO-GRID</h1>
+                <div class="subtitle">ACOUSTIC MESSAGES · VOICE EMERGENCY ASSISTANCE</div>
+            </div>
+        </div>
+        <div class="pill" id="systemStatus">● SYSTEM READY</div>
+    </header>
+
+    <main>
+        <div class="grid">
+
+            <!-- TRANSMITTER -->
+            <section class="panel">
+                <h2>01 / Acoustic Transmitter</h2>
+                <p class="desc">Create a short message and transmit it using sound waves.</p>
+
+                <form id="senderForm">
+                    <div class="field">
+                        <label for="template">MESSAGE TEMPLATE</label>
+                        <select id="template">
+                            <option>Emergency SOS</option>
+                            <option>Offline Check-In</option>
+                            <option>Medical Triage</option>
+                            <option>Custom HTML Card</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="titleInput">CARD TITLE</label>
+                        <input id="titleInput" maxlength="32" value="Need Assistance" required>
+                    </div>
+
+                    <div class="two">
+                        <div class="field">
+                            <label for="urgency">URGENCY</label>
+                            <select id="urgency">
+                                <option value="1">1 - Low</option>
+                                <option value="2" selected>2 - Medium</option>
+                                <option value="3">3 - High</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="baud">TRANSMISSION SPEED</label>
+                            <select id="baud">
+                                <option value="8">8 bps - Noisy Room</option>
+                                <option value="12" selected>12 bps - Balanced</option>
+                                <option value="20">20 bps - Fast</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="messageInput">MESSAGE (MAX 60 CHARACTERS)</label>
+                        <textarea id="messageInput" maxlength="60"
+                            required>We need assistance. Please respond.</textarea>
+                        <div class="small" id="charCount">0 / 60</div>
+                    </div>
+
+                    <div class="field">
+                        <label>
+                            <input type="checkbox" id="muteTransmission">
+                            Mute transmission tones
+                        </label>
+                        <div class="small">When muted, no acoustic message can reach another device.</div>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" id="sendButton">▶ Broadcast Message</button>
+                        <button type="button" class="secondary" id="demoButton">Fill Demo SOS</button>
+                    </div>
+                </form>
+
+                <div class="meter-row">
+                    <span class="small">TRANSMISSION PROGRESS</span>
+                    <span class="small" id="progressText">Ready</span>
+                </div>
+                <progress id="sendProgress" max="100" value="0"></progress>
+                <canvas id="txCanvas" width="800" height="180"></canvas>
+                <div class="small">TRANSMITTER SIGNAL VISUALIZER</div>
+            </section>
+
+            <!-- RECEIVER -->
+            <section class="panel">
+                <h2>02 / Acoustic Receiver</h2>
+                <p class="desc">Listen for incoming messages, decode their bits, and check the message checksum.</p>
+
+                <div class="two">
+                    <div class="field">
+                        <label for="rxBaud">RECEIVER SPEED</label>
+                        <select id="rxBaud">
+                            <option value="8">8 bps</option>
+                            <option value="12" selected>12 bps</option>
+                            <option value="20">20 bps</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>RECEIVER STATE</label>
+                        <div class="output" id="rxState">IDLE</div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="listenButton">Start Listening</button>
+                    <button id="stopListenButton" class="secondary" disabled>Stop Listening</button>
+                </div>
+
+                <canvas id="rxCanvas" width="800" height="180"></canvas>
+                <div class="small">LIVE FREQUENCY ENERGY: 1500 / 1900 / 2400 HZ</div>
+
+                <div style="margin-top:13px">
+                    <label>DECODED BIT STREAM</label>
+                    <output class="output" id="bitOutput">Waiting for signal...</output>
+                </div>
+                <div class="log" id="rxLog">[SYSTEM] Receiver initialized.
+                    [READY] Press Start Listening.</div>
+            </section>
+
+            <!-- SPEECH SOS -->
+            <section class="panel full">
+                <h2>03 / Voice Emergency SOS</h2>
+                <p class="desc">Speak your emergency message instead of typing it. Echo-Grid can recognize your speech
+                    and prepare an SOS message for acoustic transmission.</p>
+
+                <div class="notice emergency-notice">
+                    <strong>Emergency safety notice:</strong>
+                    This is an experimental communication tool. It does not automatically contact emergency services. If
+                    someone is in immediate danger, contact local emergency services or a trusted nearby person
+                    directly.
+                </div>
+
+                <div class="voicegrid" style="margin-top:14px">
+                    <div class="voicebox">
+                        <h3>Speech Recognition</h3>
+                        <p class="small">Try saying: "Help, I need assistance" or "Emergency, please respond."</p>
+                        <div class="actions">
+                            <button id="speechButton" class="warning">Start Speaking</button>
+                            <button id="speechStopButton" class="secondary" disabled>Stop</button>
+                        </div>
+                        <div class="status" id="speechStatus">Speech recognition is not active.</div>
+                    </div>
+
+                    <div class="voicebox">
+                        <h3>Recognized Message</h3>
+                        <label for="speechResult">YOUR SPOKEN MESSAGE</label>
+                        <textarea id="speechResult" placeholder="Your recognized words will appear here..."></textarea>
+                        <div class="actions">
+                            <button id="useSpeechButton" class="success">Use as SOS Message</button>
+                            <button id="clearSpeechButton" class="secondary">Clear</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="manualSOS" class="danger">Send Manual SOS</button>
+                    <span class="small" id="speechSupport">Checking browser speech support...</span>
+                </div>
+            </section>
+
+            <!-- VOICE STUDIO -->
+            <section class="panel full">
+                <h2>04 / Voice Studio</h2>
+                <p class="desc">Monitor your voice, record a message, and play it back. Recordings remain on this device
+                    unless you save or share them yourself.</p>
+
+                <div class="voicegrid">
+                    <div class="voicebox">
+                        <h3>Live Voice Monitor</h3>
+                        <p class="small">Hear your microphone through your audio output. Headphones are strongly
+                            recommended to prevent feedback.</p>
+                        <div class="actions">
+                            <button id="monitorButton" class="success">Enable Voice Monitor</button>
+                            <button id="monitorOffButton" class="secondary" disabled>Turn Off</button>
+                        </div>
+                        <div class="field" style="margin-top:12px">
+                            <label for="monitorVolume">MONITOR VOLUME</label>
+                            <input id="monitorVolume" type="range" min="0" max="0.5" step="0.01" value="0.12">
+                        </div>
+                        <div class="status" id="monitorStatus">Monitor is off.</div>
+                    </div>
+
+                    <div class="voicebox">
+                        <h3>Voice Recorder</h3>
+                        <p class="small">Record and replay a voice message.</p>
+                        <div class="actions">
+                            <button id="recordButton">Start Recording</button>
+                            <button id="stopRecordButton" class="secondary" disabled>Stop Recording</button>
+                        </div>
+                        <div class="actions">
+                            <button id="playRecordButton" class="success" disabled>Play Recording</button>
+                            <button id="saveRecordButton" class="secondary" disabled>Save Audio</button>
+                        </div>
+                        <audio id="recordPlayback" controls style="width:100%;margin-top:12px"></audio>
+                        <div class="status" id="recordStatus">No recording yet.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SYSTEM INFORMATION -->
+            <section class="panel full">
+                <h2>05 / Protocol Information</h2>
+                <div class="two">
+                    <div class="voicebox">
+                        <h3>Text Acoustic Protocol</h3>
+                        <p class="small">Preamble: 2400 Hz for 400 ms, then 100 ms silence.</p>
+                        <p class="small">Bit 1: 1900 Hz. Bit 0: 1500 Hz.</p>
+                        <p class="small">Frame: length byte + UTF-8 payload + XOR checksum.</p>
+                    </div>
+                    <div class="voicebox">
+                        <h3>Voice Protocol</h3>
+                        <p class="small">Speech recognition: browser SpeechRecognition where supported.</p>
+                        <p class="small">Voice recording: browser MediaRecorder.</p>
+                        <p class="small">Live monitoring: Web Audio API.</p>
+                        <p class="small">Recorded audio is not sent through the low-speed FSK text modem.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        ECHO-GRID · Experimental acoustic communication · No background audio or decorative sound effects
+    </footer>
+
+    <dialog id="messageDialog">
+        <h2>Incoming Micro-App</h2>
+        <div class="preview" id="receivedCard"></div>
+        <div class="actions">
+            <button id="relayButton">Re-Broadcast Message</button>
+            <button id="closeDialog" class="secondary">Close</button>
+        </div>
+    </dialog>
+
+    <script>
+        "use strict";
+
+        /* -------------------------------------------------------
+           ECHO-GRID AUDIO ENGINE
+        ------------------------------------------------------- */
+
+        const $ = id => document.getElementById(id);
+
+        let audioContext = null;
+        let txBusy = false;
+        let rxRunning = false;
+        let rxStream = null;
+        let rxAnalyser = null;
+        let rxData = null;
+        let rxFrame = null;
+        let rxState = "IDLE";
+        let rxBits = [];
+        let rxExpectedBits = null;
+        let rxNextSample = 0;
+        let rxBitDuration = 1000 / 12;
+        let rxLastPreamble = 0;
+        let rxGapStart = 0;
+        let rxLastLog = 0;
+        let rxNoiseFloor = 0.0005;
+        let rxBandValues = {low: 0, high: 0, sync: 0};
+        let txAnimation = null;
+        let txCurrentFrequency = 0;
+
+        let monitorStream = null;
+        let monitorSource = null;
+        let monitorGain = null;
+        let monitorOn = false;
+
+        let recorderStream = null;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let recordingBlob = null;
+        let recordingUrl = null;
+
+        let speechRecognition = null;
+        let speechActive = false;
+
+        const FREQ_ZERO = 1500;
+        const FREQ_ONE = 1900;
+        const FREQ_SYNC = 2400;
+
+        function setSystemStatus(text, color) {
+            $("systemStatus").textContent = "● " + text;
+            $("systemStatus").style.color = color || "var(--green)";
+        }
+
+        function logRX(message) {
+            const log = $("rxLog");
+            const stamp = new Date().toLocaleTimeString();
+            log.textContent += "\n[" + stamp + "] " + message;
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function setRXState(state) {
+            rxState = state;
+            $("rxState").textContent = state;
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        async function getAudioContext() {
+            if (!audioContext) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) throw new Error("Web Audio API is not supported.");
+                audioContext = new AudioContextClass();
+            }
+            if (audioContext.state === "suspended") {
+                await audioContext.resume();
+            }
+            return audioContext;
+        }
+
+        /* -------------------------------------------------------
+           PAYLOAD PACKING
+        ------------------------------------------------------- */
+
+        function makePayload() {
+            const title = $("titleInput").value.trim().replace(/[|]/g, " ");
+            const message = $("messageInput").value.trim().replace(/[|]/g, " ");
+            const urgency = $("urgency").value;
+            const template = $("template").value;
+
+            return "T1|" + title + "|" + urgency + "|" + message + "|" +
+                template.replace(/[|]/g, " ");
+        }
+
+        function encodeFrame(payload) {
+            const encoder = new TextEncoder();
+            const bytes = Array.from(encoder.encode(payload));
+
+            if (bytes.length > 255) {
+                throw new Error("Message is too long for this protocol.");
+            }
+
+            let checksum = bytes.length;
+            for (const byte of bytes) checksum ^= byte;
+
+            const frame = [bytes.length, ...bytes, checksum];
+            const bits = [];
+
+            for (const byte of frame) {
+                for (let bit = 7; bit >= 0; bit--) {
+                    bits.push((byte >> bit) & 1);
+                }
+            }
+
+            return bits;
+        }
+
+        /* -------------------------------------------------------
+           TRANSMITTER
+        ------------------------------------------------------- */
+
+        function drawTX(frequency) {
+            const canvas = $("txCanvas");
+            const ctx = canvas.getContext("2d");
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.clearRect(0, 0, w, h);
+            ctx.strokeStyle = "#19344c";
+            ctx.lineWidth = 1;
+
+            for (let y = 0; y < h; y += 30) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+            }
+
+            ctx.strokeStyle = "#42e5ff";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+
+            for (let x = 0; x < w; x++) {
+                const y = h / 2 + Math.sin(x * .075) *
+                    (frequency ? 26 : 1) *
+                    Math.sin(x * .006);
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            ctx.fillStyle = "#b9d9ed";
+            ctx.font = "16px monospace";
+            ctx.fillText(frequency ? frequency + " Hz" : "SILENCE", 18, 24);
+        }
+
+        async function playTone(frequency, duration, muted) {
+            const ctx = await getAudioContext();
+            txCurrentFrequency = frequency;
+            drawTX(frequency);
+
+            if (muted || frequency === 0) {
+                await sleep(duration);
+                return;
+            }
+
+            const oscillator = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            oscillator.type = "sine";
+            oscillator.frequency.setValueAtTime(frequency, ctx.currentTime);
+
+            const now = ctx.currentTime;
+            const attack = Math.min(.005, duration / 3000);
+            const release = attack;
+            const end = now + duration / 1000;
+
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(.22, now + attack);
+            gain.gain.setValueAtTime(.22, Math.max(now + attack, end - release));
+            gain.gain.linearRampToValueAtTime(0, end);
+
+            oscillator.connect(gain);
+            gain.connect(ctx.destination);
+
+            oscillator.start(now);
+            oscillator.stop(end + .01);
+
+            await sleep(duration);
+            oscillator.disconnect();
+            gain.disconnect();
+            txCurrentFrequency = 0;
+            drawTX(0);
+        }
+
+        async function transmitPayload(payload) {
+            if (txBusy) return;
+            if ($("muteTransmission").checked) {
+                alert("Transmission is muted. Turn off mute to broadcast to nearby devices.");
+                return;
+            }
+
+            txBusy = true;
+            $("sendButton").disabled = true;
+            $("sendProgress").value = 0;
+
+            try {
+                const bits = encodeFrame(payload);
+                const baud = Number($("baud").value);
+                const bitDuration = 1000 / baud;
+                const totalSteps = 2 + bits.length;
+
+                await getAudioContext();
+
+                $("progressText").textContent = "Sending preamble...";
+                await playTone(FREQ_SYNC, 400, false);
+                await playTone(0, 100, false);
+
+                for (let i = 0; i < bits.length; i++) {
+                    const frequency = bits[i] ? FREQ_ONE : FREQ_ZERO;
+                    await playTone(frequency, bitDuration, false);
+
+                    $("sendProgress").value = ((i + 1) / bits.length) * 100;
+                    $("progressText").textContent =
+                        "Sending bit " + (i + 1) + " / " + bits.length;
+                }
+
+                $("progressText").textContent = "Transmission complete";
+                logRX("Local transmission completed.");
+                setSystemStatus("TRANSMISSION COMPLETE", "var(--green)");
+            } catch (error) {
+                alert("Transmission error: " + error.message);
+                $("progressText").textContent = "Transmission failed";
+            } finally {
+                txBusy = false;
+                $("sendButton").disabled = false;
+                drawTX(0);
+            }
+        }
+
+        $("senderForm").addEventListener("submit", async event => {
+            event.preventDefault();
+            try {
+                await transmitPayload(makePayload());
+            } catch (error) {
+                alert(error.message);
+            }
+        });
+
+        $("messageInput").addEventListener("input", () => {
+            $("charCount").textContent =
+                $("messageInput").value.length + " / 60";
+        });
+
+        $("demoButton").addEventListener("click", () => {
+            $("template").value = "Emergency SOS";
+            $("titleInput").value = "Emergency SOS";
+            $("urgency").value = "3";
+            $("messageInput").value = "Help needed. Please respond immediately.";
+            $("charCount").textContent =
+                $("messageInput").value.length + " / 60";
+        });
+
+        $("manualSOS").addEventListener("click", () => {
+            $("template").value = "Emergency SOS";
+            $("titleInput").value = "Emergency SOS";
+            $("urgency").value = "3";
+            $("messageInput").value = "Emergency. I need help. Please respond.";
+            $("charCount").textContent =
+                $("messageInput").value.length + " / 60";
+            window.scrollTo({top: 0, behavior: "smooth"});
+            alert("SOS message prepared. Press Broadcast Message to transmit it.");
+        });
+
+        /* -------------------------------------------------------
+           SPEECH RECOGNITION
+        ------------------------------------------------------- */
+
+        const SpeechRecognition =
+            window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        if (SpeechRecognition) {
+            $("speechSupport").textContent = "Speech recognition is supported by this browser.";
+
+            speechRecognition = new SpeechRecognition();
+            speechRecognition.continuous = true;
+            speechRecognition.interimResults = true;
+            speechRecognition.lang = "en-KE";
+
+            speechRecognition.onstart = () => {
+                speechActive = true;
+                $("speechStatus").textContent = "Listening for spoken words...";
+                $("speechButton").disabled = true;
+                $("speechStopButton").disabled = false;
+            };
+
+            speechRecognition.onresult = event => {
+                let transcript = "";
+
+                for (let i = 0; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript + " ";
+                }
+
+                transcript = transcript.trim();
+                $("speechResult").value = transcript;
+
+                const normalized = transcript.toLowerCase();
+
+                if (
+                    normalized.includes("help") ||
+                    normalized.includes("emergency") ||
+                    normalized.includes("need assistance") ||
+                    normalized.includes("call for help")
+                ) {
+                    $("speechStatus").textContent =
+                        "Emergency words detected. Review the message before sending.";
+                } else {
+                    $("speechStatus").textContent = "Speech recognized. Review your message.";
+                }
+            };
+
+            speechRecognition.onerror = event => {
+                $("speechStatus").textContent =
+                    "Speech recognition error: " + event.error;
+            };
+
+            speechRecognition.onend = () => {
+                speechActive = false;
+                $("speechButton").disabled = false;
+                $("speechStopButton").disabled = true;
+                if (!$("speechStatus").textContent.includes("error")) {
+                    $("speechStatus").textContent = "Speech recognition stopped.";
+                }
+            };
+        } else {
+            $("speechSupport").textContent =
+                "Speech recognition is unavailable in this browser. Try a supported browser.";
+            $("speechButton").disabled = true;
+        }
+
+        $("speechButton").addEventListener("click", () => {
+            if (!speechRecognition || speechActive) return;
+            try {
+                speechRecognition.start();
+            } catch (error) {
+                $("speechStatus").textContent = "Could not start speech recognition.";
+            }
+        });
+
+        $("speechStopButton").addEventListener("click", () => {
+            if (speechRecognition && speechActive) speechRecognition.stop();
+        });
+
+        $("useSpeechButton").addEventListener("click", () => {
+            const spoken = $("speechResult").value.trim();
+            if (!spoken) {
+                alert("Speak a message first.");
+                return;
+            }
+
+            $("messageInput").value = spoken.slice(0, 60);
+            $("charCount").textContent = $("messageInput").value.length + " / 60";
+
+            const words = spoken.toLowerCase();
+            const emergencyWords = [
+                "help", "emergency", "danger", "assistance", "urgent"
+            ];
+
+            const isEmergency = emergencyWords.some(word =>
+                words.includes(word)
+            );
+
+            if (isEmergency) {
+                $("template").value = "Emergency SOS";
+                $("titleInput").value = "Voice Emergency SOS";
+                $("urgency").value = "3";
+            } else {
+                $("titleInput").value = "Voice Message";
+            }
+
+            window.scrollTo({top: 0, behavior: "smooth"});
+            $("speechStatus").textContent =
+                "Message prepared. Review it before broadcasting.";
+        });
+
+        $("clearSpeechButton").addEventListener("click", () => {
+            $("speechResult").value = "";
+        });
+
+        /* -------------------------------------------------------
+           MICROPHONE SHARING
+        ------------------------------------------------------- */
+
+        async function getMicrophoneStream() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                throw new Error("Microphone access requires HTTPS or localhost.");
+            }
+
+            return navigator.mediaDevices.getUserMedia({
+                audio: {
+                    echoCancellation: false,
+                    noiseSuppression: false,
+                    autoGainControl: false
+                }
+            });
+        }
+
+        /* -------------------------------------------------------
+           LIVE VOICE MONITOR
+        ------------------------------------------------------- */
+
+        $("monitorButton").addEventListener("click", async () => {
+            try {
+                if (monitorOn) return;
+
+                monitorStream = await getMicrophoneStream();
+                const ctx = await getAudioContext();
+
+                monitorSource = ctx.createMediaStreamSource(monitorStream);
+                monitorGain = ctx.createGain();
+                monitorGain.gain.value = Number($("monitorVolume").value);
+
+                monitorSource.connect(monitorGain);
+                monitorGain.connect(ctx.destination);
+
+                monitorOn = true;
+                $("monitorButton").disabled = true;
+                $("monitorOffButton").disabled = false;
+                $("monitorStatus").textContent = "Microphone monitoring is active.";
+            } catch (error) {
+                $("monitorStatus").textContent = error.message;
+            }
+        });
+
+        $("monitorVolume").addEventListener("input", () => {
+            if (monitorGain) {
+                monitorGain.gain.setTargetAtTime(
+                    Number($("monitorVolume").value),
+                    audioContext.currentTime,
+                    .02
+                );
+            }
+        });
+
+        function stopMonitor() {
+            if (monitorSource) monitorSource.disconnect();
+            if (monitorGain) monitorGain.disconnect();
+
+            if (monitorStream) {
+                monitorStream.getTracks().forEach(track => track.stop());
+            }
+
+            monitorStream = null;
+            monitorSource = null;
+            monitorGain = null;
+            monitorOn = false;
+
+            $("monitorButton").disabled = false;
+            $("monitorOffButton").disabled = true;
+            $("monitorStatus").textContent = "Monitor is off.";
+        }
+
+        $("monitorOffButton").addEventListener("click", stopMonitor);
+
+        /* -------------------------------------------------------
+           VOICE RECORDING
+        ------------------------------------------------------- */
+
+        $("recordButton").addEventListener("click", async () => {
+            try {
+                if (!window.MediaRecorder) {
+                    throw new Error("Audio recording is not supported in this browser.");
+                }
+
+                recorderStream = await getMicrophoneStream();
+                recordedChunks = [];
+                recordingBlob = null;
+
+                let options = {};
+                if (MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) {
+                    options.mimeType = "audio/webm;codecs=opus";
+                }
+
+                mediaRecorder = new MediaRecorder(recorderStream, options);
+
+                mediaRecorder.ondataavailable = event => {
+                    if (event.data && event.data.size > 0) {
+                        recordedChunks.push(event.data);
+                    }
+                };
+
+                mediaRecorder.onstop = () => {
+                    recordingBlob = new Blob(recordedChunks, {
+                        type: mediaRecorder.mimeType || "audio/webm"
+                    });
+
+                    if (recordingUrl) URL.revokeObjectURL(recordingUrl);
+                    recordingUrl = URL.createObjectURL(recordingBlob);
+
+                    $("recordPlayback").src = recordingUrl;
+                    $("playRecordButton").disabled = false;
+                    $("saveRecordButton").disabled = false;
+                    $("recordStatus").textContent =
+                        "Recording ready. " + Math.round(recordingBlob.size / 1024) + " KB.";
+
+                    recorderStream.getTracks().forEach(track => track.stop());
+                    recorderStream = null;
+                };
+
+                mediaRecorder.start();
+
+                $("recordButton").disabled = true;
+                $("stopRecordButton").disabled = false;
+                $("recordStatus").textContent = "Recording...";
+            } catch (error) {
+                $("recordStatus").textContent = error.message;
+            }
+        });
+
+        $("stopRecordButton").addEventListener("click", () => {
+            if (mediaRecorder && mediaRecorder.state === "recording") {
+                mediaRecorder.stop();
+                $("recordButton").disabled = false;
+                $("stopRecordButton").disabled = true;
+                $("recordStatus").textContent = "Preparing recording...";
+            }
+        });
+
+        $("playRecordButton").addEventListener("click", () => {
+            if (recordingUrl) {
+                $("recordPlayback").play();
+            }
+        });
+
+        $("saveRecordButton").addEventListener("click", () => {
+            if (!recordingBlob || !recordingUrl) return;
+
+            const extension = recordingBlob.type.includes("mp4") ? "m4a" : "webm";
+            const link = document.createElement("a");
+            link.href = recordingUrl;
+            link.download = "echo-grid-voice-message." + extension;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        });
+
+        /* -------------------------------------------------------
+           RECEIVER SIGNAL DETECTION
+        ------------------------------------------------------- */
+
+        function getBandEnergy(data, sampleRate, targetFrequency) {
+            const nyquist = sampleRate / 2;
+            const binWidth = nyquist / data.length;
+            const center = Math.round(targetFrequency / binWidth);
+
+            let total = 0;
+            let count = 0;
+
+            for (let i = Math.max(0, center - 2);
+                i <= Math.min(data.length - 1, center + 2); i++) {
+                const amplitude = data[i] / 255;
+                total += amplitude * amplitude;
+                count++;
+            }
+
+            return count ? total / count : 0;
+        }
+
+        function drawRX() {
+            if (!rxRunning || !rxAnalyser) return;
+
+            rxAnalyser.getByteFrequencyData(rxData);
+
+            const sampleRate = audioContext.sampleRate;
+            const low = getBandEnergy(rxData, sampleRate, FREQ_ZERO);
+            const high = getBandEnergy(rxData, sampleRate, FREQ_ONE);
+            const sync = getBandEnergy(rxData, sampleRate, FREQ_SYNC);
+
+            rxBandValues = {low, high, sync};
+
+            const canvas = $("rxCanvas");
+            const ctx = canvas.getContext("2d");
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.clearRect(0, 0, w, h);
+
+            ctx.strokeStyle = "#19344c";
+            for (let y = 0; y < h; y += 30) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+            }
+
+            const values = [
+                {x: 125, label: "1500 Hz", value: low, color: "#42e5ff"},
+                {x: 390, label: "1900 Hz", value: high, color: "#4de0a0"},
+                {x: 655, label: "2400 Hz", value: sync, color: "#ffd166"}
+            ];
+
+            for (const item of values) {
+                const barHeight = Math.min(h - 45, item.value * 22000);
+                ctx.fillStyle = item.color;
+                ctx.fillRect(item.x, h - 25 - barHeight, 55, barHeight);
+                ctx.fillStyle = "#dcecff";
+                ctx.font = "15px monospace";
+                ctx.fillText(item.label, item.x - 12, 22);
+            }
+
+            receiverTick();
+            rxFrame = requestAnimationFrame(drawRX);
+        }
+
+        function resetReceiver() {
+            setRXState("IDLE");
+            rxBits = [];
+            rxExpectedBits = null;
+            $("bitOutput").textContent = "Waiting for signal...";
+        }
+
+        function sampleCurrentBit() {
+            const {low, high} = rxBandValues;
+
+            const difference = high - low;
+            const strongest = Math.max(low, high);
+
+            if (strongest < Math.max(.000002, rxNoiseFloor * .8)) {
+                logRX("Weak bit signal. Frame may be unreliable.");
+            }
+
+            return difference > 0 ? 1 : 0;
+        }
+
+        function bitsToByte(bits, start) {
+            let value = 0;
+            for (let i = 0; i < 8; i++) {
+                value = (value << 1) | bits[start + i];
+            }
+            return value;
+        }
+
+        function decodeReceivedFrame() {
+            const length = bitsToByte(rxBits, 0);
+
+            if (rxBits.length !== (length + 2) * 8) {
+                logRX("Invalid frame length.");
+                resetReceiver();
+                return;
+            }
+
+            const bytes = [];
+            for (let i = 0; i < length; i++) {
+                bytes.push(bitsToByte(rxBits, 8 + i * 8));
+            }
+
+            const receivedChecksum = bitsToByte(rxBits, 8 + length * 8);
+            let calculatedChecksum = length;
+
+            for (const byte of bytes) calculatedChecksum ^= byte;
+
+            if (receivedChecksum !== calculatedChecksum) {
+                logRX("CHECKSUM FAILED. Message rejected.");
+                setRXState("IDLE");
+                resetReceiver();
+                return;
+            }
+
+            try {
+                const payload = new TextDecoder("utf-8", {fatal: true}).decode(
+                    new Uint8Array(bytes)
+                );
+
+                setRXState("DECODED");
+                logRX("CHECKSUM PASSED. Message decoded.");
+                $("bitOutput").textContent = rxBits.join("");
+                showReceivedCard(payload);
+                resetReceiver();
+            } catch (error) {
+                logRX("Invalid UTF-8 payload.");
+                resetReceiver();
+            }
+        }
+
+        function receiverTick() {
+            const now = performance.now();
+            const {low, high, sync} = rxBandValues;
+            const signal = Math.max(low, high, sync);
+
+            rxNoiseFloor = rxNoiseFloor * .995 + signal * .005;
+
+            const syncDetected =
+                sync > Math.max(.000025, rxNoiseFloor * 3.2) &&
+                sync > low * 1.5 &&
+                sync > high * 1.5;
+
+            if (rxState === "IDLE") {
+                if (syncDetected) {
+                    if (!rxLastPreamble) rxLastPreamble = now;
+
+                    if (now - rxLastPreamble >= 250) {
+                        setRXState("PREAMBLE_DETECTED");
+                        rxGapStart = 0;
+                        logRX("Preamble detected at 2400 Hz.");
+                    }
+                } else {
+                    rxLastPreamble = 0;
+                }
+                return;
+            }
+
+            if (rxState === "PREAMBLE_DETECTED") {
+                if (!syncDetected) {
+                    if (!rxGapStart) rxGapStart = now;
+
+                    if (now - rxGapStart >= 55) {
+                        setRXState("SYNC_GAP");
+                        logRX("Synchronization gap detected.");
+                    }
+                } else {
+                    rxGapStart = 0;
+                }
+                return;
+            }
+
+            if (rxState === "SYNC_GAP") {
+                if (syncDetected) {
+                    setRXState("IDLE");
+                    rxLastPreamble = now;
+                    logRX("Preamble restarted.");
+                    return;
+                }
+
+                if (now - rxGapStart >= 95) {
+                    rxBitDuration = 1000 / Number($("rxBaud").value);
+                    rxBits = [];
+                    rxExpectedBits = null;
+                    rxNextSample = now + rxBitDuration * .48;
+                    setRXState("SAMPLING_BITS");
+                    logRX("Sampling incoming bits.");
+                }
+                return;
+            }
+
+            if (rxState === "SAMPLING_BITS") {
+                if (now >= rxNextSample) {
+                    const bit = sampleCurrentBit();
+                    rxBits.push(bit);
+
+                    $("bitOutput").textContent = rxBits.join("");
+                    rxNextSample += rxBitDuration;
+
+                    if (rxBits.length === 8) {
+                        const length = bitsToByte(rxBits, 0);
+                        rxExpectedBits = (length + 2) * 8;
+
+                        if (rxExpectedBits > 2056) {
+                            logRX("Invalid payload length.");
+                            resetReceiver();
+                            return;
+                        }
+
+                        logRX("Frame length: " + length + " bytes.");
+                    }
+
+                    if (rxExpectedBits && rxBits.length >= rxExpectedBits) {
+                        decodeReceivedFrame();
+                    }
+
+                    if (rxBits.length > 2056) resetReceiver();
+                }
+            }
+        }
+
+        async function startListening() {
+            if (rxRunning) return;
+
+            try {
+                rxStream = await getMicrophoneStream();
+                const ctx = await getAudioContext();
+
+                const source = ctx.createMediaStreamSource(rxStream);
+                rxAnalyser = ctx.createAnalyser();
+                rxAnalyser.fftSize = 2048;
+                rxAnalyser.smoothingTimeConstant = .12;
+
+                source.connect(rxAnalyser);
+                rxData = new Uint8Array(rxAnalyser.frequencyBinCount);
+
+                rxRunning = true;
+                resetReceiver();
+
+                $("listenButton").disabled = true;
+                $("stopListenButton").disabled = false;
+
+                setSystemStatus("LISTENING", "var(--cyan)");
+                logRX("Microphone listening started.");
+                drawRX();
+            } catch (error) {
+                alert("Could not start microphone: " + error.message);
+            }
+        }
+
+        function stopListening() {
+            rxRunning = false;
+
+            if (rxFrame) cancelAnimationFrame(rxFrame);
+
+            if (rxStream) {
+                rxStream.getTracks().forEach(track => track.stop());
+            }
+
+            rxStream = null;
+            rxAnalyser = null;
+
+            $("listenButton").disabled = false;
+            $("stopListenButton").disabled = true;
+
+            resetReceiver();
+            setSystemStatus("SYSTEM READY");
+            logRX("Listening stopped.");
+        }
+
+        $("listenButton").addEventListener("click", startListening);
+        $("stopListenButton").addEventListener("click", stopListening);
+
+        /* -------------------------------------------------------
+           RECEIVED MICRO-APP CARD
+        ------------------------------------------------------- */
+
+        let lastReceivedPayload = "";
+
+        function showReceivedCard(payload) {
+            lastReceivedPayload = payload;
+
+            const parts = payload.split("|");
+            const valid = parts[0] === "T1";
+
+            const title = valid ? parts[1] : "Received Message";
+            const urgency = valid ? Number(parts[2]) : 1;
+            const message = valid ? parts[3] : payload;
+            const template = valid ? parts[4] : "Received Message";
+
+            const severity = urgency === 3 ? "HIGH" :
+                urgency === 2 ? "MEDIUM" : "LOW";
+
+            const severityClass = urgency === 3 ? "high" :
+                urgency === 2 ? "medium" : "low";
+
+            const card = $("receivedCard");
+            card.replaceChildren();
+
+            const badge = document.createElement("span");
+            badge.className = "badge " + severityClass;
+            badge.textContent = severity + " PRIORITY";
+
+            const heading = document.createElement("h3");
+            heading.textContent = title;
+
+            const category = document.createElement("div");
+            category.className = "small";
+            category.textContent = template;
+
+            const paragraph = document.createElement("p");
+            paragraph.textContent = message;
+
+            const meterLabel = document.createElement("label");
+            meterLabel.textContent = "URGENCY INDICATOR";
+
+            const meter = document.createElement("meter");
+            meter.min = 0;
+            meter.max = 3;
+            meter.value = urgency;
+
+            const timestamp = document.createElement("div");
+            timestamp.className = "small";
+            timestamp.textContent = "Received: " + new Date().toLocaleString();
+
+            card.append(badge, heading, category, paragraph, meterLabel, meter, timestamp);
+
+            $("messageDialog").showModal();
+        }
+
+        $("relayButton").addEventListener("click", async () => {
+            if (!lastReceivedPayload) return;
+
+            const parts = lastReceivedPayload.split("|");
+
+            if (parts[0] === "T1") {
+                $("titleInput").value = parts[1] || "Relayed Message";
+                $("urgency").value = parts[2] || "1";
+                $("messageInput").value = (parts[3] || "").slice(0, 60);
+                $("template").value = parts[4] || "Custom HTML Card";
+            } else {
+                $("titleInput").value = "Relayed Message";
+                $("messageInput").value = lastReceivedPayload.slice(0, 60);
+                $("urgency").value = "2";
+            }
+
+            $("charCount").textContent = $("messageInput").value.length + " / 60";
+            $("messageDialog").close();
+            window.scrollTo({top: 0, behavior: "smooth"});
+
+            alert("Message loaded into the transmitter. Press Broadcast Message to relay it.");
+        });
+
+        $("closeDialog").addEventListener("click", () => {
+            $("messageDialog").close();
+        });
+
+        /* -------------------------------------------------------
+           INITIALIZATION AND CLEANUP
+        ------------------------------------------------------- */
+
+        drawTX(0);
+
+        $("charCount").textContent =
+            $("messageInput").value.length + " / 60";
+
+        window.addEventListener("beforeunload", () => {
+            stopListening();
+            stopMonitor();
+
+            if (recorderStream) {
+                recorderStream.getTracks().forEach(track => track.stop());
+            }
+
+            if (recordingUrl) URL.revokeObjectURL(recordingUrl);
+            if (audioContext && audioContext.state !== "closed") {
+                audioContext.close();
+            }
+        });
+    </script>
+</body>
+
+</html>
